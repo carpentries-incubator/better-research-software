@@ -19,7 +19,7 @@ exercises: 10
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-Software is [fundamental to modern research][ssi-survey-2014] - some of it would even be impossible without software.
+Software is [fundamental to modern research][institute-for-research-software-survey-2014] - some of it would even be impossible without software.
 From short, thrown-together temporary scripts written to help with day-to-day research tasks, through an abundance of complex data analysis spreadsheets, to the hundreds of software engineers and millions of lines of code behind international efforts such as the Large Hadron Collider, there are few areas of research where software does not have a fundamental role.
 
 This course teaches good practices and reproducible working methods that are agnostic of a programming language (although we will use Python code in our examples).
@@ -112,7 +112,7 @@ member who worked on similar things but has since left. You need to be able to i
 machine, check you can understand it and then adapt it to your own project.
 
 As part of the [setup for this course](./installation-instructions.html#spacewalks), you may have downloaded or been emailed the `spacewalks.zip` archive. 
-If not, you can [download it](https://github.com/carpentries-incubator/better-research-software/raw/refs/heads/main/learners/spacewalks.zip) now.
+If not, you can [download it](https://github.com/swcarpentry/better-research-software/raw/refs/heads/main/learners/spacewalks.zip) now.
 Save the `spacewalks.zip` archive to your home directory and extract it - you should get a directory called `spacewalks`.
 
 ### Opening the project

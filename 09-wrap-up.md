@@ -34,7 +34,7 @@ Others are small changes you can start practicing today.
 
 ### Code state
 
-The [final branch](https://github.com/carpentries-incubator/bbrs-software-project/tree/final) of the software project repository contains an improved version of the example code after good practices have been applied.
+The [final branch](https://github.com/swcarpentry/bbrs-software-project/tree/final) of the software project repository contains an improved version of the example code after good practices have been applied.
 
 ::::::
 
@@ -76,7 +76,7 @@ Here are some tools that can check your software and provide an assessment of it
 ## Wider research software development principles
 
 Software and people who develop it have significance within the research environment and a broader impact on society and the planet.
-FAIR research software principles cover some aspects and operate within the wider [**research software development principles**](https://rsecon24.society-rse.org/about/research-software-development-principles/) - recommended by the Software Sustainability Institute's Director Neil Chue Hong during his [keynote at RSECon23](https://rsecon24.society-rse.org/about/research-software-development-principles/#neil-chue-hong-rse23-keynote).
+FAIR research software principles cover some aspects and operate within the wider [**research software development principles**](https://rsecon24.society-rse.org/about/research-software-development-principles/) - recommended by the Institute for Research Software's Director Neil Chue Hong during his [keynote at RSECon23](https://rsecon24.society-rse.org/about/research-software-development-principles/#neil-chue-hong-rse23-keynote).
 These principles can help us explore and reflect on our own work and guide us on a path to better research.
 
 ### Helping your team

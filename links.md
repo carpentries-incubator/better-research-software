@@ -129,9 +129,9 @@ any links that you are not going to use.
 [rsmd-g1]: https://fair-impact.github.io/RSMD-guidelines/1.General/
 
 [software-heritage]: https://www.softwareheritage.org/
-[ssi-blog-docs]: https://www.software.ac.uk/blog/what-are-best-practices-research-software-documentation
-[ssi-blog-python-check]: https://www.software.ac.uk/blog/using-python-double-check-your-work
-[ssi-survey-2014]: https://www.software.ac.uk/blog/quick-and-dirty-analysis-software-being-used-research-python-matlab-and-r
+[institute-for-research-software-blog-docs]: https://www.software.ac.uk/blog/what-are-best-practices-research-software-documentation
+[institute-for-research-software-blog-python-check]: https://www.software.ac.uk/blog/using-python-double-check-your-work
+[institute-for-research-software-survey-2014]: https://www.software.ac.uk/blog/quick-and-dirty-analysis-software-being-used-research-python-matlab-and-r
 [swc]: https://software-carpentry.org/
 [swc-git-lesson]: https://swcarpentry.github.io/git-novice
 [swc-git-lesson-citation]: https://swcarpentry.github.io/git-novice/12-citation.html
