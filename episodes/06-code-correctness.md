@@ -1222,7 +1222,7 @@ topic of this episode:
 
 -   [The Defensive Programming episode][python-novice-defensive] from
     the Software Carpentry Python Programming lesson
--   [Using Python to double check your work][ssi-blog-python-check]
+-   [Using Python to double check your work][institute-for-research-software-blog-python-check]
     (Software Sustainability Blog Post) by Peter Inglesby
 -   [The Python Testing and Continuous
     Integration][incubator-python-testing] lesson on The Carpentries

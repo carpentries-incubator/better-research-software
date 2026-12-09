@@ -19,7 +19,7 @@ exercises: 10
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-Software is [fundamental to modern research][ssi-survey-2014] - some of it would even be impossible without software.
+Software is [fundamental to modern research][institute-for-research-software-survey-2014] - some of it would even be impossible without software.
 From short, thrown-together temporary scripts written to help with day-to-day research tasks, through an abundance of complex data analysis spreadsheets, to the hundreds of software engineers and millions of lines of code behind international efforts such as the Large Hadron Collider, there are few areas of research where software does not have a fundamental role.
 
 This course teaches good practices and reproducible working methods that are agnostic of a programming language (although we will use Python code in our examples).
