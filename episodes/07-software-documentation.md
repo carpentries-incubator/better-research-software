@@ -880,7 +880,7 @@ We recommend the following resources for some additional reading on the topic of
 
 - ["The Art of Readme"][art-of-readme] article by Kira Oakley - a useful discussion of best practices for writing
   a high-quality README
-- [What are best practices for research software documentation?][institute-for-research-software-blog-docs] (Software Sustainability blog post) by Stephan Druskat et al.
+- [What are best practices for research software documentation?][institute-for-research-software-blog-docs] (Institute for Research Software blog post) by Stephan Druskat et al.
 - [Preparing Software for Reuse and Release episode][python-irsd-reuse-and-release] from the Intermediate Research Software Development lesson on The Carpentries Incubator by Aleksandra Nenadic et al.
 - [CodeRefinery lesson: How to document your research software][coderefinery-documentation]
 - [CITATION.cff file format][cff]
