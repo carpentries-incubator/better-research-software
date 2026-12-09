@@ -43,7 +43,7 @@ by the [INTERSECT project](https://intersect-training.org/)
 [Framework for Open and Reproducible Research Training](https://forrt.org/) (FORRT)
 
 - Simon Hettrick. (2018). softwaresaved/software_in_research_survey_2014: Software in research survey (1.0). 
-Zenodo. https://doi.org/10.5281/zenodo.1183562 - also see the [related blogpost][ssi-survey-2014]
+Zenodo. https://doi.org/10.5281/zenodo.1183562 - also see the [related blogpost][institute-for-research-software-survey-2014]
 
 - Barker, M., Chue Hong, N.P., Katz, D.S. et al. 
 [Introducing the FAIR Principles for research software][fair-principles-research-software]. 

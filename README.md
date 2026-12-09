@@ -52,11 +52,11 @@ Please get in touch with [Aleksandra Nenadic](a.nenadic@software.ac.uk) with any
 
 ## Acknowledgements
 
-This work has been supported by the [UK's Software Sustainability Institute][ssi] via the [EPSRC, BBSRC, ESRC, NERC, AHRC, STFC and MRC grant EP/S021779/1](https://gow.epsrc.ukri.org/NGBOViewGrant.aspx?GrantRef=EP/S021779/1)
+This work has been supported by the [UK's Institute for Research Software][institute-for-research-software] via the [EPSRC, BBSRC, ESRC, NERC, AHRC, STFC and MRC grant EP/S021779/1](https://gow.epsrc.ukri.org/NGBOViewGrant.aspx?GrantRef=EP/S021779/1)
 and [UK Reproducibility Network (UKRN)](https://www.ukrn.org/).
 
 
 [sandpaper-documentation]: https://carpentries.github.io/sandpaper-docs/
 [workbench-markdown-template]: https://github.com/carpentries/workbench-template-md/
-[ssi]: https:/www.software.ac.uk
+[institute-for-research-software]: https:/www.software.ac.uk
 [ukrn]: https://www.ukrn.org/
