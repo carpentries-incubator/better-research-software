@@ -42,11 +42,11 @@ After attending this training, you **will be able** to:
   
 ## Acknowledgements
 
-This course was originally developed by the [UK's Software Sustainability Institute][ssi] and funded by the [UK Reproducibility Network (UKRN)][ukrn].
+This course was originally developed by the [UK's Institute for Research Software][institute-for-research-software] and funded by the [UK Reproducibility Network (UKRN)][ukrn].
 It was adopted by Software Carpentry in 2026.
 See [CITATION.cff][citation] for the full list of authors. 
 
-[ssi]: https:/www.software.ac.uk
+[institute-for-research-software]: https:/www.software.ac.uk
 [ukrn]: https://www.ukrn.org/
 [citation]: https://github.com/swcarpentry/better-research-software/blob/main/CITATION.cff
 
