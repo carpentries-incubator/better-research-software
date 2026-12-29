@@ -42,6 +42,34 @@ Try to make these changes yourself.
 3. Stage and commit these changes in the Git repository.
 
 ## Episode: Reproducible software environments
+
+### Exercise: 
+### Check environment isolation (5 min)
+
+Confirm that your `venv_spacewalks` environment is genuinely isolated from your system Python installation:
+
+1. With `venv_spacewalks` active, run `which python3` (or `which python` in Git Bash on Windows), `echo "$VIRTUAL_ENV"`, and `python3 -m pip list`. Note the Python path and confirm that `matplotlib` is listed.
+2. Deactivate the environment using `deactivate`.
+3. Run the same three commands again outside the virtual environment. What changes in the interpreter path, `$VIRTUAL_ENV`, and installed package list?
+4. Reactivate `venv_spacewalks` ready for the next section.
+
+
+### Exercise: 
+### Recreate an environment from `requirements.txt` (10 min)
+
+Practise recreating the project's software environment from `requirements.txt` as a collaborator would, without modifying `venv_spacewalks`:
+
+1. Deactivate `venv_spacewalks`.
+2. Create a new temporary virtual environment called `venv_test` in your project root and activate it.
+3. Run `python3 -m pip list` inside `venv_test` to confirm that `matplotlib` is not yet installed in this fresh environment.
+4. Install the recorded dependencies using `python3 -m pip install -r requirements.txt`, then run `python3 -m pip list` again to verify that `matplotlib` and its dependencies match `requirements.txt`.
+5. Run `git status`. Why does `venv_test/` appear as an untracked directory while `venv_spacewalks/` does not?
+6. Deactivate `venv_test`, delete the temporary `venv_test` directory, reactivate `venv_spacewalks`, and verify with `which python3` and `git status` that your workspace is clean and back in `venv_spacewalks`.
+
+::: hint
+
+Remember to use `source venv_test/bin/activate` on macOS/Linux or `source venv_test/Scripts/activate` in Git Bash on Windows, and always `deactivate` a virtual environment before removing its directory.
+
 ## Episode: Code readability
 
 ### Exercise: 

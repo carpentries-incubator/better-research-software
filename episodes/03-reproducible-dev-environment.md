@@ -1,7 +1,7 @@
 ---
 title: Reproducible software environments
 teaching: 30
-exercises: 0
+exercises: 15
 ---
 
 :::::::::::::::::::::::::::::::::::::: questions
@@ -14,6 +14,7 @@ exercises: 0
 ::::::::::::::::::::::::::::::::::::: objectives
 
 - Set up a Python virtual coding environment for a software project using `venv` and `pip`.
+- Export and recreate a project's dependencies using `requirements.txt`, and exclude the virtual environment directory from Git with `.gitignore`.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -36,6 +37,7 @@ Some learners may encounter various issues when creating and managing virtual de
 To assist with troubleshooting during workshops, we have compiled a list of common issues that instructors have observed in the past.
 
 - learners sometimes forget to activate the virtual environment - instructors should remind the learners about this at the start of each episode and also check for this during episodes, e.g. each time a new command line terminal window is started.
+- some shells (such as `zsh` with customised prompt themes) or starting a new subshell (for example, typing `bash` after activating the environment) may not display the `(venv_spacewalks)` prefix in the prompt even when the virtual environment is active. Remind learners that they can always verify activation with `which python3` (or `which python` in Git Bash on Windows) and `echo "$VIRTUAL_ENV"`. In VS Code, learners who prefer `bash` can select it from the terminal's "Launch Profile" dropdown before activating the environment.
 - adding a Python installation to the beginning of the environment variable PATH, causes it to override Python from the virtual environment - always check for this with `which python3` and `python3 --version`.
 - some learners have other environment variables set that can influence the Python interpreter and modules being loaded and used - e.g. `PYTHONHOME` (changes the location of the standard Python libraries), `PYTHONPATH` (augments the default search path for Python module files) or `PYTHONSTARTUP` (points to a Python script that is run before starting Python interactive mode for various enhancements like preloading modules, setting colors, etc.). Make sure they are unset before activating the environment, e.g. with:
 
@@ -105,7 +107,7 @@ They also enable you to use a specific older version of a package for your proje
 
 Creating and managing isolated environments for each of your software projects and sharing descriptions of those environments alongside the relevant code is a great way to make your software and analyses much more reproducible.
 However, "true" computational reproducibility is very difficult to achieve.
-For example, the tools we will use in this lesson only track the dependencies of our software, remaining unanware of other aspects of the software's environment such as the operating system and hardware of the system it is running on.
+For example, the tools we will use in this lesson only track the dependencies of our software, remaining unaware of other aspects of the software's environment such as the operating system and hardware of the system it is running on.
 These properties of the environment can influence the running of the software and the results it produces and should be accounted for if a workflow is to be truly reproducible.
 
 Although there is more that we can do to maximise the reproducibility of our software/workflows, the steps described in this episode are an excellent place to start.
@@ -185,11 +187,16 @@ $ source venv_spacewalks/Scripts/activate
 Activating the virtual environment will change your command line’s prompt to show what virtual environment you are currently using (indicated by its name in round brackets at the start of the prompt).
 It will also modify the environment so that running Python will get you the particular version of Python configured in your virtual environment.
 
-You can verify you are using your virtual environment's version of Python by checking the path using the command `which`:
+You can verify you are using your virtual environment's version of Python by checking the path using the command `which` (and checking the `VIRTUAL_ENV` environment variable):
 
 ```bash
 (venv_spacewalks) $ which python3
+(venv_spacewalks) $ echo "$VIRTUAL_ENV"
 ```
+
+Both commands should point to your `venv_spacewalks` directory (for example, `.../venv_spacewalks/bin/python3` on macOS/Linux, or `.../venv_spacewalks/Scripts/python` in Git Bash on Windows).
+Checking these paths is especially helpful if your terminal uses a customised shell prompt (for instance, certain `zsh` themes) that does not display the `(venv_spacewalks)` prefix, or if you opened a subshell such as `bash` after activating the environment.
+If you use VS Code and prefer a `bash` prompt, launch a `bash` terminal profile first and then activate the virtual environment inside it.
 
 :::::::::::::::::::::::::::::::::::::::::: caution
 
@@ -247,7 +254,7 @@ Using `venv` or `.venv` as the name for an environment and storing it within the
 A slight downside to this is that all different virtual environments on your machine will use the same name and the current one is determined by the context of the path you are currently located in.
 Note that `.venv` is also a hidden directory and that may not be what you want to do.
 
-We used `venv_spacewalks` - this deviates a from the convention of calling them `venv` or `.venv`, but does give a clear project-specific prompt of `(venv_spacewalks)` and indicates clearly it is a virtual environment.
+We used `venv_spacewalks` - this deviates from the convention of calling them `venv` or `.venv`, but does give a clear project-specific prompt of `(venv_spacewalks)` and indicates clearly it is a virtual environment.
 
 Note that you can also set the command line prompt for the virtual environment:
 
@@ -371,6 +378,53 @@ The [official Pip documentation](https://pip.pypa.io/en/stable/user_guide/#runni
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
+:::::: challenge
+
+### Check environment isolation (5 min)
+
+Confirm that your `venv_spacewalks` environment is genuinely isolated from your system Python installation:
+
+1. With `venv_spacewalks` active, run `which python3` (or `which python` in Git Bash on Windows), `echo "$VIRTUAL_ENV"`, and `python3 -m pip list`. Note the Python path and confirm that `matplotlib` is listed.
+2. Deactivate the environment using `deactivate`.
+3. Run the same three commands again outside the virtual environment. What changes in the interpreter path, `$VIRTUAL_ENV`, and installed package list?
+4. Reactivate `venv_spacewalks` ready for the next section.
+
+::: solution
+
+1. While `venv_spacewalks` is active:
+
+```bash
+(venv_spacewalks) $ which python3
+(venv_spacewalks) $ echo "$VIRTUAL_ENV"
+(venv_spacewalks) $ python3 -m pip list
+```
+
+`which python3` points inside `venv_spacewalks/bin/python3` (or `venv_spacewalks/Scripts/python` on Windows), `echo "$VIRTUAL_ENV"` prints the full path to `venv_spacewalks`, and `matplotlib` appears in the package list.
+
+2. Deactivate the environment and run the same checks again:
+
+```bash
+(venv_spacewalks) $ deactivate
+$ which python3
+$ echo "$VIRTUAL_ENV"
+$ python3 -m pip list
+```
+
+Now `which python3` points back to your system Python interpreter, `echo "$VIRTUAL_ENV"` prints an empty line, and `matplotlib` is no longer listed (unless you had previously installed it globally).
+
+3. Reactivate `venv_spacewalks` before continuing:
+
+```bash
+# On macOS or Linux:
+$ source venv_spacewalks/bin/activate
+# On Windows (Git Bash):
+$ source venv_spacewalks/Scripts/activate
+```
+
+:::
+
+::::::
+
 ### Sharing virtual environments
 
 You are collaborating on a project with a team so, naturally, you will want to share your environment with your collaborators so they can easily 'clone' your software project with all of its dependencies and everyone can replicate equivalent virtual environments on their machines.
@@ -445,6 +499,83 @@ To recreate a virtual environment from `requirements.txt`, from the project root
 (venv_spacewalks) $ python3 -m pip install -r requirements.txt
 ```
 
+:::::: challenge
+
+### Recreate an environment from `requirements.txt` (10 min)
+
+Practise recreating the project's software environment from `requirements.txt` as a collaborator would, without modifying `venv_spacewalks`:
+
+1. Deactivate `venv_spacewalks`.
+2. Create a new temporary virtual environment called `venv_test` in your project root and activate it.
+3. Run `python3 -m pip list` inside `venv_test` to confirm that `matplotlib` is not yet installed in this fresh environment.
+4. Install the recorded dependencies using `python3 -m pip install -r requirements.txt`, then run `python3 -m pip list` again to verify that `matplotlib` and its dependencies match `requirements.txt`.
+5. Run `git status`. Why does `venv_test/` appear as an untracked directory while `venv_spacewalks/` does not?
+6. Deactivate `venv_test`, delete the temporary `venv_test` directory, reactivate `venv_spacewalks`, and verify with `which python3` and `git status` that your workspace is clean and back in `venv_spacewalks`.
+
+::: hint
+
+Remember to use `source venv_test/bin/activate` on macOS/Linux or `source venv_test/Scripts/activate` in Git Bash on Windows, and always `deactivate` a virtual environment before removing its directory.
+
+:::
+
+::: solution
+
+1. Deactivate `venv_spacewalks`, create `venv_test`, and activate it:
+
+```bash
+(venv_spacewalks) $ deactivate
+$ python3 -m venv venv_test
+# On macOS or Linux:
+$ source venv_test/bin/activate
+# On Windows (Git Bash):
+$ source venv_test/Scripts/activate
+```
+
+2. Check the fresh environment before installing packages:
+
+```bash
+(venv_test) $ python3 -m pip list
+```
+
+Only `pip` (and possibly basic packaging tools) is listed — `matplotlib` is not present because `venv_test` is isolated from `venv_spacewalks`.
+
+3. Install the project dependencies from `requirements.txt` and verify:
+
+```bash
+(venv_test) $ python3 -m pip install -r requirements.txt
+(venv_test) $ python3 -m pip list
+```
+
+The installed package versions now match those recorded in `requirements.txt`.
+
+4. Check Git status:
+
+```bash
+(venv_test) $ git status
+```
+
+`venv_test/` is shown under `Untracked files` because our `.gitignore` file explicitly ignores `venv_spacewalks/`, not `venv_test/`.
+This is one reason teams often agree on a shared environment folder name (such as `.venv/` or `venv/`) and add it to `.gitignore`.
+
+5. Deactivate and remove `venv_test`, then switch back to `venv_spacewalks`:
+
+```bash
+(venv_test) $ deactivate
+$ rm -rf venv_test
+# On macOS or Linux:
+$ source venv_spacewalks/bin/activate
+# On Windows (Git Bash):
+$ source venv_spacewalks/Scripts/activate
+(venv_spacewalks) $ which python3
+(venv_spacewalks) $ git status
+```
+
+`which python3` points back to `venv_spacewalks`, and `git status` reports a clean working tree.
+
+:::
+
+::::::
+
 :::::::::::::::::::::: callout
 
 ### Another challenge in (long-term) reproducibility
@@ -511,12 +642,9 @@ The problem is _character encoding_.
 but the expanded Unicode character set covers many more.
 In this case, the data contains Unicode characters that are represented in the ASCII input file with shortcuts (`Â` as `\u00c2` and `’` as `\u0092`).
 
-When we read the file, Python converts those into the Unicode characters.
-Then by default Windows tries to write out `eva-data.csv` using UTF-7.
-This saves space compared to the standard UTF-8,
-but it doesn't include all of the characters.
-It automatically converts `\u0092` into the shorter `\x92`,
-then discovers that doesn't exist in UTF-7.
+When we read the file, Python decodes those escape sequences into Unicode characters.
+On many Windows setups, if you open a file for writing without specifying an encoding, Python defaults to the system locale encoding (`cp1252`, also known as Windows-1252) rather than UTF-8.
+Unlike UTF-8, `cp1252` only covers a limited set of characters: the Unicode control character `\u0092` (shown as `\x92` in the traceback) is undefined in `cp1252`, so Python raises a `UnicodeEncodeError`.
 
 The fact that different systems have different defaults,
 which can change or even break your code's behaviour,
